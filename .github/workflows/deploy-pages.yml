@@ -23,7 +23,7 @@ jobs:
 
         MDBOOK_VERSION='0.4.23'
         ARCHIVE="mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
-        MDBOOK_SHA256='d986ae567e212a73ec5d0c42616e42a8bcac68c15fd1156b263c6caf9de191d6'
+        MDBOOK_SHA256='cc00c5b65de359df7563ec26a108a6ccbf0c6b8098bba6e453892ccba8444e4f'
 
         curl --fail --location --silent --show-error \
           --output "$ARCHIVE" \
