@@ -1,0 +1,85 @@
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const rightButtons = document.querySelector('.right-buttons');
+        if (!rightButtons) {
+            return;
+        }
+
+        // Languages published by this book. English lives at the site root,
+        // every other language lives under /<code>/ (the mdBook convention
+        // used by the published multi-language deployments).
+        const languages = [
+            { code: 'en', label: 'English' },
+            { code: 'fa', label: 'فارسی' },
+        ];
+
+        const items = languages
+            .map((lang) => `<li role="none"><a class="theme" id="${lang.code}" href="#">${lang.label}</a></li>`)
+            .join('');
+
+        rightButtons.insertAdjacentHTML('afterbegin', `
+            <button id="language-toggle" class="icon-button" type="button"
+                    title="Change language" aria-label="Change language"
+                    aria-haspopup="true" aria-expanded="false"
+                    aria-controls="language-list">
+                {{fa "solid" "globe"}}
+            </button>
+            <ul id="language-list" class="theme-popup" aria-label="Languages" role="menu">
+                ${items}
+            </ul>
+        `);
+
+        const language = document.documentElement.getAttribute('lang');
+        const langToggle = document.getElementById('language-toggle');
+        const langList = document.getElementById('language-list');
+        if (!langToggle || !langList) {
+            return;
+        }
+
+        langToggle.addEventListener('click', function () {
+            langList.style.display = langList.style.display === 'block' ? 'none' : 'block';
+        });
+
+        const selected = document.getElementById(language);
+        if (selected) {
+            selected.classList.add('theme-selected');
+        }
+
+        // The current page path: mdBook exposes the Markdown source path
+        // (for example "language/scalar-types.md"); the deployed page is the
+        // matching .html file.
+        const pathToRoot = '{{ path_to_root }}';
+        const currentPage = '{{ path }}'.replace(/\.md$/, '.html');
+        const rootPrefix = language === 'en' ? pathToRoot : pathToRoot + '../';
+
+        const langAnchors = Array.from(langList.querySelectorAll('a'));
+        for (const anchor of langAnchors) {
+            anchor.href = anchor.id === 'en'
+                ? rootPrefix + currentPage
+                : rootPrefix + anchor.id + '/' + currentPage;
+        }
+
+        // Hide languages that have not been deployed (for example while
+        // previewing only one language locally). Only meaningful over
+        // http(s): HEAD requests fail for file:// pages.
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+            for (const anchor of langAnchors) {
+                fetch(anchor.href, { method: 'HEAD' })
+                    .then(function (response) {
+                        if (!response.ok) {
+                            const li = anchor.closest('li');
+                            if (li) {
+                                li.style.display = 'none';
+                            }
+                        }
+                    })
+                    .catch(function () {
+                        const li = anchor.closest('li');
+                        if (li) {
+                            li.style.display = 'none';
+                        }
+                    });
+            }
+        }
+    });
+</script>

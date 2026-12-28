@@ -1,14 +1,23 @@
 [book]
 language = "en"
-multilingual = false
 src = "src"
 title = "Rust for C#/.NET Developers"
 
+[build]
+extra-watch-dirs = ["po"]
+
+[preprocessor.gettext]
+after = ["links"]
+
 [output.html]
-additional-css = ["ferris.css"]
+# Stable file names keep the Vazirmatn font URL in vazirmatn.css valid on
+# every platform (mdBook's {{ resource }} directive is Windows-broken for
+# theme fonts; see the comment in vazirmatn.css).
+hash-files = false
+additional-css = ["ferris.css", "vazirmatn.css", "language-picker.css"]
 additional-js = ["ferris.js"]
 git-repository-url = "https://github.com/microsoft/rust-for-dotnet-devs"
-git-repository-icon = "fa-github"
+git-repository-icon = "fab-github"
 edit-url-template = "https://github.com/microsoft/rust-for-dotnet-devs/edit/main/{path}"
 
 [output.html.playground]
