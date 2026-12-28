@@ -10,11 +10,11 @@ extra-watch-dirs = ["po"]
 after = ["links"]
 
 [output.html]
-# Stable file names keep the Vazirmatn font URL in vazirmatn.css valid on
-# every platform (mdBook's {{ resource }} directive is Windows-broken for
-# theme fonts; see the comment in vazirmatn.css).
+# Stable file names keep the RTL font URL in rtl.css valid on every
+# platform (mdBook's {{ resource }} directive is Windows-broken for
+# theme fonts; see the comment in rtl.css).
 hash-files = false
-additional-css = ["ferris.css", "vazirmatn.css", "language-picker.css"]
+additional-css = ["ferris.css", "rtl.css", "language-picker.css"]
 additional-js = ["ferris.js"]
 git-repository-url = "https://github.com/microsoft/rust-for-dotnet-devs"
 git-repository-icon = "fab-github"
