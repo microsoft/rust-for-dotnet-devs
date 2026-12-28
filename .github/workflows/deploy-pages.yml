@@ -21,9 +21,10 @@ jobs:
       run: |
         set -euo pipefail
 
-        MDBOOK_VERSION='0.4.23'
+        MDBOOK_VERSION='0.5.4'
         ARCHIVE="mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
-        MDBOOK_SHA256='cc00c5b65de359df7563ec26a108a6ccbf0c6b8098bba6e453892ccba8444e4f'
+        # SHA-256 computed from this exact release asset.
+        MDBOOK_SHA256='3f28de05dafca9d0f2eab99c662116b0e37b89b1d96a08f8f430b9eeae958cd7'
 
         curl --fail --location --silent --show-error \
           --output "$ARCHIVE" \
@@ -35,8 +36,24 @@ jobs:
         tar -xzf "$ARCHIVE" --directory=./mdbook
 
         echo "$PWD/mdbook" >> "$GITHUB_PATH"
-    - name: Build
-      run: mdbook build
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+    - name: Install mdbook-i18n-helpers
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        cargo install mdbook-i18n-helpers --version 0.4.0 --locked
+
+        echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+    - name: Build English book
+      env:
+        MDBOOK_BOOK__LANGUAGE: en
+      run: mdbook build -d book
+    - name: Build Persian book
+      env:
+        MDBOOK_BOOK__LANGUAGE: fa
+      run: mdbook build -d book/fa
     - name: Deploy to GitHub Pages
       run: |
         git worktree add gh-pages gh-pages
