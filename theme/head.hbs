@@ -17,16 +17,20 @@
             .map((lang) => `<li role="none"><a class="theme" id="${lang.code}" href="#">${lang.label}</a></li>`)
             .join('');
 
+        // The wrapper is the positioned containing block of the popup, so the
+        // menu opens directly below its own icon instead of below the menu bar.
         rightButtons.insertAdjacentHTML('afterbegin', `
-            <button id="language-toggle" class="icon-button" type="button"
-                    title="Change language" aria-label="Change language"
-                    aria-haspopup="true" aria-expanded="false"
-                    aria-controls="language-list">
-                {{fa "solid" "globe"}}
-            </button>
-            <ul id="language-list" class="theme-popup" aria-label="Languages" role="menu">
-                ${items}
-            </ul>
+            <span id="language-picker">
+                <button id="language-toggle" class="icon-button" type="button"
+                        title="Change language" aria-label="Change language"
+                        aria-haspopup="true" aria-expanded="false"
+                        aria-controls="language-list">
+                    {{fa "solid" "globe"}}
+                </button>
+                <ul id="language-list" class="theme-popup" aria-label="Languages" role="menu">
+                    ${items}
+                </ul>
+            </span>
         `);
 
         const language = document.documentElement.getAttribute('lang');
