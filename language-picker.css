@@ -1,0 +1,30 @@
+/* Styling for the language picker injected by theme/head.hbs.
+ *
+ * The popup reuses mdBook's .theme-popup look, but mdBook anchors that popup
+ * to the menu bar (left: 10px / RTL right: 10px, top: the bar height). The
+ * #language-picker wrapper is therefore made the positioned containing block
+ * so the menu opens directly under its own globe icon.
+ */
+
+#language-picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+#language-list {
+    top: 100%;
+    left: 0;
+    right: auto;
+}
+
+html[dir="rtl"] #language-list {
+    left: auto;
+    right: 0;
+}
+
+#language-list a.theme {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}

@@ -1,0 +1,28 @@
+/* Vazirmatn font: a general RTL font for right-to-left book builds.
+ * It is applied whenever mdBook emits an RTL document (`html[dir="rtl"]`),
+ * so any right-to-left language build (for example Persian or Arabic)
+ * picks it up automatically, while LTR builds keep the default font.
+ * Vazirmatn covers the Arabic script; scripts it does not cover (such as
+ * Hebrew) fall back to the fonts listed below.
+ * The font files live in theme/fonts/ and are copied by mdBook into the
+ * output's fonts/ directory. mdBook's `{{ resource }}` directive is not
+ * usable here: for theme fonts mdBook builds the file name with
+ * `Path::join`, so on Windows its hash-map key becomes
+ * `fonts\Vazirmatn-Variable.woff2` and the directive lookup falls back to
+ * a name that does not exist. Therefore `hash-files = false` is set in
+ * book.toml, keeping the file name below stable on every platform.
+ * License: SIL Open Font License 1.1, see theme/fonts/Vazirmatn-OFL.txt.
+ * Source: https://github.com/rastikerdar/vazirmatn
+ */
+
+@font-face {
+    font-family: "Vazirmatn";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/Vazirmatn-Variable.woff2") format("woff2");
+}
+
+html[dir="rtl"] {
+    font-family: "Vazirmatn", "Open Sans", sans-serif;
+}
